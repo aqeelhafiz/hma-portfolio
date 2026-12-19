@@ -1,0 +1,27 @@
+# HMA Solutions
+
+> HMA Solutions is an AI and web studio founded by Hafiz Muhammad Aqeel. Based in Pakistan, it works with founders and brands worldwide. It designs and builds websites and AI web apps, makes AI product commercials and UGC-style video ads, and builds AI agents and business automations.
+
+## Services
+
+- [AI website design and development](https://www.hma.solutions/ai-website-design): custom, fast websites built with Next.js, React and AI workflows. A focused portfolio or landing page typically takes 2 to 3 weeks.
+- [AI web app development](https://www.hma.solutions/ai-web-apps): full-stack web applications with generative AI features. Custom web apps generally take 3 to 6 weeks.
+- [AI video ads and product commercials](https://www.hma.solutions/ai-video-ads): AI-generated product commercials, UGC-style ads and CGI product visuals, delivered as a 4K master with 9:16 and 16:9 social versions.
+- [AI automation and AI agents](https://www.hma.solutions/ai-automation): custom AI agents, workflow automations and AI content pipelines.
+- Digital branding and creative direction.
+
+## How projects work
+
+- Pricing is a flat project price based on scope, with an itemized proposal and milestones.
+- Clients own all custom code, designs and final video files after final payment.
+- Clients work directly with the founder, through WhatsApp, email, Figma reviews and video walk-throughs.
+
+## Work
+
+- [WaqasGFX](https://waqasgfx.com/): custom portfolio website for a thumbnail designer and video editor.
+
+## Contact
+
+- Website: https://www.hma.solutions/
+- Email: hafiz.aqeel@hma.solutions
+- WhatsApp: +92 326 2851468
