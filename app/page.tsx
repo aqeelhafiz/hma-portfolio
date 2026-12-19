@@ -28,6 +28,7 @@ import {
   tagContainerVariant,
   tagPopInVariant,
 } from '@/lib/motion'
+import { FAQS, SERVICE_PAGES } from '@/lib/site-data'
 
 /* ============================================================
    DESIGN TOKENS & SYSTEM
@@ -196,6 +197,7 @@ const SERVICES = [
     letter: 'A',
     n: '01',
     title: 'Website Design & Development',
+    slug: 'ai-website-design',
     eyebrow: 'Interactive Engineering',
     description:
       'High-performance bespoke websites and web applications built with Next.js, bespoke micro-interactions, and AI workflows.',
@@ -208,6 +210,7 @@ const SERVICES = [
     letter: 'B',
     n: '02',
     title: 'Product & UGC Commercials',
+    slug: 'ai-video-ads',
     eyebrow: 'Generative Cinema',
     description:
       'Photorealistic generative CGI commercials, AI product visuals, and high-converting video assets engineered for premium digital campaigns.',
@@ -220,6 +223,7 @@ const SERVICES = [
     letter: 'C',
     n: '03',
     title: 'Creative Systems & Automations',
+    slug: 'ai-automation',
     eyebrow: 'Scalable Intelligence',
     description:
       'Tailored AI visual architectures and automation pipelines that eliminate production bottlenecks and scale creative output.',
@@ -324,36 +328,6 @@ const SOCIALS: SocialItem[] = [
   },
 ]
 
-const FAQS = [
-  {
-    q: 'What services do you provide?',
-    a: 'I design and build bespoke high-performance websites, produce AI-powered product and commercial video assets, and engineer creative automation workflows for founders and digital brands.',
-  },
-  {
-    q: 'How is project pricing determined?',
-    a: 'Pricing is structured on a clear, flat project basis based on technical scope, design complexity, and schedule requirements. You receive an itemized proposal with clear milestones and no hidden surprises.',
-  },
-  {
-    q: 'How do revisions and milestone approvals work?',
-    a: 'Work moves through deliberate checkpoints: discovery, high-fidelity design, and engineering preview. We review progress collaboratively at each stage so you are in control before moving forward.',
-  },
-  {
-    q: 'Who owns the final code and creative assets?',
-    a: 'You retain full intellectual property ownership of all custom code repositories, UI designs, and rendered master assets upon project completion and final settlement.',
-  },
-  {
-    q: 'How long does a typical project take?',
-    a: 'Timelines vary by scope. A focused portfolio or landing page typically takes 2 to 3 weeks, while custom web applications or multi-asset AI commercial campaigns generally range between 3 to 6 weeks.',
-  },
-  {
-    q: 'Do you collaborate with international clients?',
-    a: 'Yes. I partner with founders and brands worldwide, using structured asynchronous Figma reviews, video walk-throughs, and direct messaging to maintain velocity across time zones.',
-  },
-  {
-    q: 'How do we start a project?',
-    a: "Reach out via WhatsApp or email with your project overview, timeline, and goals. We'll review your scope and determine the right creative and technical approach.",
-  },
-]
 
 /* ============================================================
    EDITORIAL PRIMITIVES & COMPONENTS
@@ -1868,9 +1842,9 @@ function Hero() {
                 delay={0.05}
                 stagger={0.08}
                 lines={[
-                  <span key="line1" className="sm:whitespace-nowrap">I turn ideas into</span>,
-                  <span key="line2" className="whitespace-nowrap"><Serif>AI&#8209;powered</Serif> digital</span>,
-                  'experiences.',
+                  <span key="line1" className="sm:whitespace-nowrap">AI websites,</span>,
+                  <span key="line2" className="whitespace-nowrap"><Serif>video ads</Serif> &amp;</span>,
+                  'automation.',
                 ]}
               />
             </h1>
@@ -1890,7 +1864,7 @@ function Hero() {
               }}
               className="hidden sm:block mt-4 lg:mt-5 text-[15px] lg:text-[16.5px] leading-[1.6] text-[#536174] max-w-[520px]"
             >
-              I partner with ambitious founders and brands to build distinctive websites, AI-powered ads, and digital experiences designed to make their next move count.
+              I turn ideas into AI-powered digital experiences. HMA Solutions designs AI websites and web apps, makes AI product video ads, and builds automations for founders and brands worldwide.
             </motion.p>
 
             {/* Mobile Short Supporting Description (Priority 3: Centered on mobile) */}
@@ -1903,7 +1877,7 @@ function Hero() {
               }}
               className="sm:hidden mt-2.5 text-center mx-auto text-[12px] xs:text-[12.5px] leading-[1.55] text-[#536174] max-w-[340px]"
             >
-              Partnering with ambitious founders and brands to build distinctive websites, AI-powered ads, and digital experiences.
+              AI websites, web apps, product video ads and automations for founders and brands worldwide.
             </motion.p>
 
             {/* Mobile Portrait (Centerpiece Showcase on mobile, slides in from right with spring) */}
@@ -2494,6 +2468,12 @@ const ServiceCard3D = memo(function ServiceCard3D({
             <p className="mt-2 text-[13px] xs:text-[13.5px] sm:text-[14px] leading-[1.58] sm:leading-[1.62] text-[#536174]">
               {service.description}
             </p>
+            <a
+              href={`/${service.slug}`}
+              className="mt-3 inline-block text-[13px] sm:text-[13.5px] font-medium text-[#15202F] underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-[#15202F]"
+            >
+              Learn more about {service.title.toLowerCase()}
+            </a>
           </div>
 
           <div className="mt-5 pt-3.5 sm:mt-6 sm:pt-4 border-t border-black/[0.06]">
@@ -2852,6 +2832,13 @@ function SignatureFooter() {
                       </a>
                     </li>
                   ))}
+                  {SERVICE_PAGES.map((page) => (
+                    <li key={page.slug}>
+                      <a href={`/${page.slug}`} className="text-[13px] font-medium text-neutral-500 transition-colors hover:text-neutral-950">
+                        {page.name}
+                      </a>
+                    </li>
+                  ))}
                   <li>
                     <a href="#home" className="text-[13px] font-medium text-neutral-950 hover:opacity-75 transition-opacity">
                       Top ↑
@@ -2979,37 +2966,39 @@ function FAQItem({
         </span>
       </button>
 
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            id={`faq-answer-${index}`}
-            role="region"
-            aria-labelledby={`faq-question-${index}`}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{
-              height: 'auto',
-              opacity: 1,
-              transition: {
-                height: { duration: reduce ? 0 : 0.35, ease: EASE },
-                opacity: { duration: reduce ? 0 : 0.25, delay: reduce ? 0 : 0.08 },
-              },
-            }}
-            exit={{
-              height: 0,
-              opacity: 0,
-              transition: {
-                height: { duration: reduce ? 0 : 0.28, ease: EASE },
-                opacity: { duration: reduce ? 0 : 0.15 },
-              },
-            }}
-            className="overflow-hidden"
-          >
-            <p className="pl-6 sm:pl-9 pb-3.5 sm:pb-6 text-[12.5px] sm:text-[15px] leading-[1.6] sm:leading-[1.65] text-[#536174] max-w-[620px]">
-              {item.a}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Answer stays in the HTML when closed, so Google and AI tools can read it */}
+      <motion.div
+        id={`faq-answer-${index}`}
+        role="region"
+        aria-labelledby={`faq-question-${index}`}
+        aria-hidden={!isOpen}
+        initial={false}
+        animate={
+          isOpen
+            ? {
+                height: 'auto',
+                opacity: 1,
+                transition: {
+                  height: { duration: reduce ? 0 : 0.35, ease: EASE },
+                  opacity: { duration: reduce ? 0 : 0.25, delay: reduce ? 0 : 0.08 },
+                },
+              }
+            : {
+                height: 0,
+                opacity: 0,
+                transition: {
+                  height: { duration: reduce ? 0 : 0.28, ease: EASE },
+                  opacity: { duration: reduce ? 0 : 0.15 },
+                },
+              }
+        }
+        style={{ height: 0, opacity: 0 }}
+        className="overflow-hidden"
+      >
+        <p className="pl-6 sm:pl-9 pb-3.5 sm:pb-6 text-[12.5px] sm:text-[15px] leading-[1.6] sm:leading-[1.65] text-[#536174] max-w-[620px]">
+          {item.a}
+        </p>
+      </motion.div>
     </FadeIn>
   )
 }
@@ -3347,9 +3336,24 @@ function TestimonialsSection() {
    PAGE ROOT
    ============================================================ */
 
+const HOME_FAQ_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': 'https://www.hma.solutions/#faq',
+  mainEntity: FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+}
+
 export default function HomePage() {
   return (
     <main className="relative min-h-screen bg-transparent text-[#15202F]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_FAQ_JSON_LD) }}
+      />
       <Nav />
       <Hero />
 
@@ -3488,6 +3492,7 @@ export default function HomePage() {
                     { k: 'Role', v: 'Creative Developer & AI Builder' },
                     { k: 'Focus', v: 'AI Websites, Web Apps & Commercials' },
                     { k: 'Toolkit', v: 'Next.js · TypeScript · Figma · AI Workflows' },
+                    { k: 'Based in', v: 'Pakistan · Clients worldwide' },
                   ].map((row, rIdx) => (
                     <motion.div
                       key={row.k}

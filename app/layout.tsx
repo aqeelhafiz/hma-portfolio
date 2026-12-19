@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Instrument_Serif } from 'next/font/google'
 import './globals.css'
+import { SITE_URL } from '@/lib/site-data'
 import IntroLoader from '@/src/components/ui/intro-loader'
 import SmoothScroll from '@/src/components/ui/smooth-scroll'
 import ScrollProgressBar from '@/src/components/ui/scroll-progress-bar'
@@ -24,9 +25,9 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.hma.solutions'),
-  title: 'HMA Solutions | AI Web Design & Automation',
+  title: 'AI Website Design, AI Video Ads & Automation | HMA Solutions',
   description:
-    'HMA Solutions builds premium websites, AI web apps, automation systems, and AI-powered product commercials for ambitious brands.',
+    'HMA Solutions designs AI-powered websites and web apps, makes AI product video ads, and builds business automations for brands worldwide. Based in Pakistan.',
   keywords: [
     'HMA Solutions',
     'Hafiz Muhammad Aqeel',
@@ -35,6 +36,9 @@ export const metadata: Metadata = {
     'AI Agents',
     'Workflow Automation',
     'AI Commercials',
+    'AI Video Ads',
+    'AI Product Commercials',
+    'AI Website Design',
     'Creative Developer',
     'Next.js Developer',
   ],
@@ -57,9 +61,9 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: 'HMA Solutions | AI Web Design & Automation',
+    title: 'AI Website Design, AI Video Ads & Automation | HMA Solutions',
     description:
-      'HMA Solutions builds premium websites, AI web apps, automation systems, and AI-powered product commercials for ambitious brands.',
+      'HMA Solutions designs AI-powered websites and web apps, makes AI product video ads, and builds business automations for brands worldwide. Based in Pakistan.',
     type: 'website',
     url: 'https://www.hma.solutions/',
     siteName: 'HMA Solutions',
@@ -69,15 +73,15 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'HMA Solutions — AI Web Design & Automation',
+        alt: 'HMA Solutions — AI Website Design, AI Video Ads & Automation',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'HMA Solutions | AI Web Design & Automation',
+    title: 'AI Website Design, AI Video Ads & Automation | HMA Solutions',
     description:
-      'HMA Solutions builds premium websites, AI web apps, automation systems, and AI-powered product commercials for ambitious brands.',
+      'HMA Solutions designs AI-powered websites and web apps, makes AI product video ads, and builds business automations for brands worldwide. Based in Pakistan.',
     creator: '@hmasolution',
     site: '@hmasolution',
     images: ['/og-image.png'],
@@ -115,6 +119,20 @@ const jsonLd = {
       founder: {
         '@id': 'https://www.hma.solutions/#founder',
       },
+      address: {
+        '@type': 'PostalAddress',
+        addressCountry: 'PK',
+      },
+      areaServed: 'Worldwide',
+      knowsAbout: [
+        'AI website design',
+        'Web development',
+        'AI web applications',
+        'AI video ads',
+        'AI product commercials',
+        'AI agents',
+        'Workflow automation',
+      ],
       sameAs: [
         'https://www.instagram.com/hmasolution/',
         'https://x.com/hmasolution',
@@ -166,6 +184,11 @@ const jsonLd = {
       parentOrganization: {
         '@id': 'https://www.hma.solutions/#organization',
       },
+      areaServed: 'Worldwide',
+      address: {
+        '@type': 'PostalAddress',
+        addressCountry: 'PK',
+      },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'HMA Solutions Services',
@@ -175,6 +198,7 @@ const jsonLd = {
             itemOffered: {
               '@type': 'Service',
               name: 'Premium Website Design & Development',
+              url: `${SITE_URL}/ai-website-design`,
               description:
                 'Bespoke, high-performance interactive websites built with Next.js, React, and modern motion.',
             },
@@ -184,6 +208,7 @@ const jsonLd = {
             itemOffered: {
               '@type': 'Service',
               name: 'AI-Powered Web Applications',
+              url: `${SITE_URL}/ai-web-apps`,
               description:
                 'Intelligent full-stack web applications with generative AI capabilities and modern user interfaces.',
             },
@@ -193,6 +218,7 @@ const jsonLd = {
             itemOffered: {
               '@type': 'Service',
               name: 'AI Agents & Business Automation',
+              url: `${SITE_URL}/ai-automation`,
               description:
                 'Custom autonomous AI agents, workflow automations, and operational integrations.',
             },
@@ -202,6 +228,7 @@ const jsonLd = {
             itemOffered: {
               '@type': 'Service',
               name: 'AI-Generated Commercials & Advertisements',
+              url: `${SITE_URL}/ai-video-ads`,
               description:
                 'Cinematic AI-generated video campaigns, 3D product visuals, and vertical social reels.',
             },
