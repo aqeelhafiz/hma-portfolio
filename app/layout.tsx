@@ -2,7 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Instrument_Serif } from 'next/font/google'
 import './globals.css'
-import { SITE_URL } from '@/lib/site-data'
+import { SITE_URL, TARGET_COUNTRIES, WEBSITE_FROM_USD } from '@/lib/site-data'
 import IntroLoader from '@/src/components/ui/intro-loader'
 import SmoothScroll from '@/src/components/ui/smooth-scroll'
 import ScrollProgressBar from '@/src/components/ui/scroll-progress-bar'
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.hma.solutions'),
   title: 'AI Website Design, AI Video Ads & Automation | HMA Solutions',
   description:
-    'HMA Solutions designs AI-powered websites and web apps, makes AI product video ads, and builds business automations for brands worldwide. Based in Pakistan.',
+    'Websites and AI video ads from one studio. HMA Solutions builds websites from $500, makes AI product video ads, and builds AI web apps and automations for brands worldwide.',
   keywords: [
     'HMA Solutions',
     'Hafiz Muhammad Aqeel',
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'AI Website Design, AI Video Ads & Automation | HMA Solutions',
     description:
-      'HMA Solutions designs AI-powered websites and web apps, makes AI product video ads, and builds business automations for brands worldwide. Based in Pakistan.',
+      'Websites and AI video ads from one studio. HMA Solutions builds websites from $500, makes AI product video ads, and builds AI web apps and automations for brands worldwide.',
     type: 'website',
     url: 'https://www.hma.solutions/',
     siteName: 'HMA Solutions',
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'AI Website Design, AI Video Ads & Automation | HMA Solutions',
     description:
-      'HMA Solutions designs AI-powered websites and web apps, makes AI product video ads, and builds business automations for brands worldwide. Based in Pakistan.',
+      'Websites and AI video ads from one studio. HMA Solutions builds websites from $500, makes AI product video ads, and builds AI web apps and automations for brands worldwide.',
     creator: '@hmasolution',
     site: '@hmasolution',
     images: ['/og-image.png'],
@@ -109,7 +109,7 @@ const jsonLd = {
       url: 'https://www.hma.solutions/',
       email: 'hafiz.aqeel@hma.solutions',
       description:
-        'HMA Solutions builds premium websites, AI web apps, automation systems, and AI-powered product commercials for ambitious brands.',
+        "HMA Solutions designs websites and makes AI video ads in one studio, so a brand's site and ads match. It also builds AI web apps and business automations.",
       logo: {
         '@type': 'ImageObject',
         url: 'https://www.hma.solutions/images/hma_logo_exact@2x.png',
@@ -123,7 +123,10 @@ const jsonLd = {
         '@type': 'PostalAddress',
         addressCountry: 'PK',
       },
-      areaServed: 'Worldwide',
+      areaServed: [
+        ...TARGET_COUNTRIES.map((name) => ({ '@type': 'Country', name })),
+        'Worldwide',
+      ],
       knowsAbout: [
         'AI website design',
         'Web development',
@@ -172,7 +175,7 @@ const jsonLd = {
         '@id': 'https://www.hma.solutions/#organization',
       },
       description:
-        'HMA Solutions builds premium websites, AI web apps, automation systems, and AI-powered product commercials for ambitious brands.',
+        "HMA Solutions designs websites and makes AI video ads in one studio, so a brand's site and ads match. It also builds AI web apps and business automations.",
       inLanguage: 'en-US',
     },
     {
@@ -181,10 +184,16 @@ const jsonLd = {
       name: 'HMA Solutions',
       url: 'https://www.hma.solutions/',
       email: 'hafiz.aqeel@hma.solutions',
+      telephone: '+923262851468',
+      image: 'https://www.hma.solutions/og-image.png',
+      priceRange: `From $${WEBSITE_FROM_USD}`,
       parentOrganization: {
         '@id': 'https://www.hma.solutions/#organization',
       },
-      areaServed: 'Worldwide',
+      areaServed: [
+        ...TARGET_COUNTRIES.map((name) => ({ '@type': 'Country', name })),
+        'Worldwide',
+      ],
       address: {
         '@type': 'PostalAddress',
         addressCountry: 'PK',
@@ -201,6 +210,11 @@ const jsonLd = {
               url: `${SITE_URL}/ai-website-design`,
               description:
                 'Bespoke, high-performance interactive websites built with Next.js, React, and modern motion.',
+            },
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              minPrice: WEBSITE_FROM_USD,
+              priceCurrency: 'USD',
             },
           },
           {

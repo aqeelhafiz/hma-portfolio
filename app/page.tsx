@@ -28,7 +28,7 @@ import {
   tagContainerVariant,
   tagPopInVariant,
 } from '@/lib/motion'
-import { FAQS, SERVICE_PAGES } from '@/lib/site-data'
+import { BOOKING_URL, FAQS, PRICE_LINE, REPLY_TIME, SERVICE_PAGES } from '@/lib/site-data'
 
 /* ============================================================
    DESIGN TOKENS & SYSTEM
@@ -238,7 +238,7 @@ const STEPS = [
   {
     n: '01',
     phase: 'Phase 01',
-    estimate: '~3–5 Days',
+    estimate: '~1 Day',
     subtitle: 'Strategic Scope',
     title: 'Discover',
     description:
@@ -248,7 +248,7 @@ const STEPS = [
   {
     n: '02',
     phase: 'Phase 02',
-    estimate: '~1–2 Weeks',
+    estimate: '~2 Days',
     subtitle: 'High-Fidelity Architecture',
     title: 'Design',
     description:
@@ -258,7 +258,7 @@ const STEPS = [
   {
     n: '03',
     phase: 'Phase 03',
-    estimate: '~2–3 Weeks',
+    estimate: '~3 Days',
     subtitle: 'Production Engineering',
     title: 'Build',
     description:
@@ -268,12 +268,12 @@ const STEPS = [
   {
     n: '04',
     phase: 'Phase 04',
-    estimate: '~3–5 Days',
+    estimate: '~1 Day',
     subtitle: 'Global Deployment',
     title: 'Launch',
     description:
       'Rigorous performance tuning, cross-device QA, edge CDN optimization, and zero-downtime deployment for launch readiness.',
-    deliverables: ['Vercel Edge Deploy', 'Lighthouse 95+', 'Asset Vault'],
+    deliverables: ['Vercel Edge Deploy', 'Speed & Mobile Check', 'Asset Vault'],
   },
 ]
 
@@ -1842,9 +1842,9 @@ function Hero() {
                 delay={0.05}
                 stagger={0.08}
                 lines={[
-                  <span key="line1" className="sm:whitespace-nowrap">AI websites,</span>,
-                  <span key="line2" className="whitespace-nowrap"><Serif>video ads</Serif> &amp;</span>,
-                  'automation.',
+                  <span key="line1" className="sm:whitespace-nowrap">AI websites &amp;</span>,
+                  <span key="line2" className="whitespace-nowrap"><Serif>video ads</Serif>,</span>,
+                  'one studio.',
                 ]}
               />
             </h1>
@@ -1864,7 +1864,20 @@ function Hero() {
               }}
               className="hidden sm:block mt-4 lg:mt-5 text-[15px] lg:text-[16.5px] leading-[1.6] text-[#536174] max-w-[520px]"
             >
-              I turn ideas into AI-powered digital experiences. HMA Solutions designs AI websites and web apps, makes AI product video ads, and builds automations for founders and brands worldwide.
+              Most agencies build your website or make your ads. HMA Solutions does both, so your site and your video ads look and sound like one brand. AI web apps and automations too, for founders and brands worldwide.
+            </motion.p>
+
+            {/* Desktop price line */}
+            <motion.p
+              initial={false}
+              animate={currentHeroState}
+              variants={{
+                hidden: { opacity: 0, y: 20, transition: springs.exit },
+                visible: { opacity: 1, y: 0, transition: { ...springs.base, delay: 0.2 } },
+              }}
+              className="hidden sm:block mt-3 text-[14px] lg:text-[15px] font-medium text-[#15202F]"
+            >
+              {PRICE_LINE}.
             </motion.p>
 
             {/* Mobile Short Supporting Description (Priority 3: Centered on mobile) */}
@@ -1877,8 +1890,11 @@ function Hero() {
               }}
               className="sm:hidden mt-2.5 text-center mx-auto text-[12px] xs:text-[12.5px] leading-[1.55] text-[#536174] max-w-[340px]"
             >
-              AI websites, web apps, product video ads and automations for founders and brands worldwide.
+              Your website and your AI video ads, made by one studio. Web apps and automations too.
             </motion.p>
+            <p className="sm:hidden mt-1.5 text-center mx-auto text-[12px] xs:text-[12.5px] font-medium text-[#15202F]">
+              {PRICE_LINE}.
+            </p>
 
             {/* Mobile Portrait (Centerpiece Showcase on mobile, slides in from right with spring) */}
             <figure className="sm:hidden w-full max-w-[170px] xs:max-w-[190px] mx-auto mt-3 mb-2.5 relative z-10">
@@ -2216,7 +2232,7 @@ const WebDev3DVisual = memo(function WebDev3DVisual({ active = true }: { active?
           <span className="text-[#15202F] font-semibold">https://</span>
           <span>hma.solutions</span>
         </div>
-        <span className="text-[9px] sm:text-[10px] text-[#6B7280]">60fps</span>
+        <span className="text-[9px] sm:text-[10px] text-[#6B7280]">Live</span>
       </div>
 
       <div className="relative z-10 flex-1 flex items-center justify-center py-1">
@@ -2262,7 +2278,7 @@ const WebDev3DVisual = memo(function WebDev3DVisual({ active = true }: { active?
 
           <div className="flex items-center justify-between text-[8.5px] sm:text-[9.5px] text-[#536174] font-mono">
             <span>&lt;HeroAnimation /&gt;</span>
-            <span className="text-[#15202F] font-semibold">100% Type-Safe</span>
+            <span className="text-[#15202F] font-semibold">TypeScript</span>
           </div>
         </motion.div>
       </div>
@@ -2272,7 +2288,7 @@ const WebDev3DVisual = memo(function WebDev3DVisual({ active = true }: { active?
         transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute bottom-2 right-2.5 sm:right-3 z-20 rounded-full border border-black/[0.08] bg-[#15202F] text-white px-2 sm:px-2.5 py-0.5 text-[8.5px] sm:text-[9px] font-mono shadow-[0_4px_12px_rgba(21,32,47,0.2)]"
       >
-        ✦ 0.04s TBT
+        ✦ Mobile-ready
       </motion.div>
     </div>
   )
@@ -2358,7 +2374,7 @@ const Automation3DVisual = memo(function Automation3DVisual({ active = true }: {
         <span className="rounded-full border border-black/[0.06] bg-white/80 px-2 py-0.5 text-[#536174]">
           Automated
         </span>
-        <span className="text-[#6B7280]">0ms Idle</span>
+        <span className="text-[#6B7280]">Runs daily</span>
       </div>
 
       <div className="relative z-10 flex-1 flex items-center justify-center">
@@ -2403,9 +2419,9 @@ const Automation3DVisual = memo(function Automation3DVisual({ active = true }: {
       </div>
 
       <div className="relative z-10 flex items-center justify-between text-[9px] sm:text-[9.5px] font-mono text-[#536174]">
-        <span>Latency: &lt;180ms</span>
+        <span>Your tools, connected</span>
         <span className="rounded-full bg-white/90 border border-black/[0.06] px-2 py-0.5 text-[#15202F] font-semibold">
-          10x Velocity
+          Less manual work
         </span>
       </div>
     </div>
@@ -3347,6 +3363,119 @@ const HOME_FAQ_JSON_LD = {
   })),
 }
 
+/* ============================================================
+   CONTACT FORM
+   A short brief form for people who prefer not to start on
+   WhatsApp. It needs no server: sending opens WhatsApp or the
+   visitor's email app with the brief already written.
+   ============================================================ */
+
+const BRIEF_SERVICES = [
+  'Website',
+  'Website + AI video ads',
+  'AI video ads',
+  'AI web app',
+  'Automation',
+  'Not sure yet',
+]
+
+function ContactForm() {
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [service, setService] = useState(BRIEF_SERVICES[0])
+  const [message, setMessage] = useState('')
+
+  const brief = [
+    `Hi HMA, I'm ${name.trim() || '(name)'}.`,
+    `I need: ${service}.`,
+    message.trim() ? `About the project: ${message.trim()}` : '',
+    email.trim() ? `My email: ${email.trim()}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n')
+
+  const ready = name.trim().length > 0 && message.trim().length > 0
+
+  const sendWhatsApp = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!ready) return
+    window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(brief)}`, '_blank', 'noopener,noreferrer')
+  }
+
+  const emailHref = `mailto:${EMAIL}?subject=${encodeURIComponent(`Project brief: ${service}`)}&body=${encodeURIComponent(brief)}`
+
+  const field =
+    'w-full rounded-[14px] border border-black/[0.1] bg-white/80 px-4 py-3 text-[14px] sm:text-[15px] text-[#15202F] placeholder:text-[#9AA3AF] outline-none transition-colors focus:border-[#15202F]'
+  const label = 'text-[12px] font-medium uppercase tracking-[0.14em] text-[#536174]'
+
+  return (
+    <form
+      onSubmit={sendWhatsApp}
+      aria-label="Send a short project brief"
+      className="rounded-[22px] sm:rounded-[28px] border border-black/[0.08] bg-white/60 p-5 sm:p-8 backdrop-blur-md"
+    >
+      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+        <h3 className="text-[18px] sm:text-[22px] font-medium tracking-[-0.02em] text-[#15202F]">Send a short brief</h3>
+        <p className="text-[12.5px] sm:text-[13px] text-[#6B7280]">Replies {REPLY_TIME}</p>
+      </div>
+      <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <label className="flex flex-col gap-1.5">
+          <span className={label}>Your name</span>
+          <input className={field} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required />
+        </label>
+        <label className="flex flex-col gap-1.5">
+          <span className={label}>Email (optional)</span>
+          <input
+            className={field}
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            autoComplete="email"
+          />
+        </label>
+        <label className="flex flex-col gap-1.5 sm:col-span-2">
+          <span className={label}>What do you need?</span>
+          <select className={field} value={service} onChange={(e) => setService(e.target.value)}>
+            {BRIEF_SERVICES.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1.5 sm:col-span-2">
+          <span className={label}>About your project</span>
+          <textarea
+            className={`${field} min-h-[110px] resize-y`}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder="Your business, what you need, and when you need it"
+            required
+          />
+        </label>
+      </div>
+      <div className="mt-5 flex flex-wrap items-center gap-4">
+        <button
+          type="submit"
+          disabled={!ready}
+          className="inline-flex h-12 items-center rounded-full bg-[#15202F] px-6 text-[14px] font-medium text-white transition-opacity hover:opacity-85 disabled:opacity-40"
+        >
+          Send on WhatsApp
+        </button>
+        <a
+          href={ready ? emailHref : undefined}
+          aria-disabled={!ready}
+          className={`text-[14px] font-medium text-[#15202F] underline decoration-black/20 underline-offset-4 hover:decoration-[#15202F] ${
+            ready ? '' : 'pointer-events-none opacity-40'
+          }`}
+        >
+          or send by email
+        </a>
+      </div>
+    </form>
+  )
+}
+
 export default function HomePage() {
   return (
     <main className="relative min-h-screen bg-transparent text-[#15202F]">
@@ -3405,7 +3534,7 @@ export default function HomePage() {
               to <Serif>execution</Serif>.
             </>,
           ]}
-          intro="A structured four-stage framework designed to move deliberately from concept to launch. Timelines adapt to project scope and review cycles."
+          intro="Four clear steps from idea to launch. Times shown are for a standard website, which is live in about 1 week. Web apps and bigger campaigns take 3 to 6 weeks."
         />
 
         {/* Desktop Stepper Track */}
@@ -3551,7 +3680,7 @@ export default function HomePage() {
         <div className="mt-6 sm:mt-14 grid grid-cols-1 items-start sm:items-end gap-5 sm:gap-10 border-t border-black/[0.08] pt-6 sm:pt-10 lg:grid-cols-12">
           <FadeIn className="lg:col-span-6">
             <p className="max-w-[440px] text-[13px] xs:text-[14px] sm:text-[17px] leading-[1.6] text-[#536174]">
-              Open for select client projects, creative collaborations, and AI-native builds.
+              Tell me what you need and you&apos;ll get a reply {REPLY_TIME}. Send a short brief below, or message me on WhatsApp.
             </p>
           </FadeIn>
           <FadeIn delay={0.1} className="lg:col-span-6 flex flex-col items-start gap-4 lg:items-end">
@@ -3565,8 +3694,23 @@ export default function HomePage() {
               or email {EMAIL}
               <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-[#15202F] transition-transform duration-500 group-hover:scale-x-100" />
             </a>
+            {BOOKING_URL && (
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[13.5px] sm:text-[14px] font-medium text-[#15202F] underline decoration-black/20 underline-offset-4 hover:decoration-[#15202F]"
+              >
+                or book a call
+              </a>
+            )}
           </FadeIn>
         </div>
+
+        {/* Short brief form: no server needed, it opens WhatsApp or email with the brief filled in */}
+        <FadeIn delay={0.15} className="mt-10 sm:mt-14">
+          <ContactForm />
+        </FadeIn>
       </section>
 
       {/* Signature Canvas (Active across Mobile and Desktop with Scroll-Driven HMA Morph) */}
