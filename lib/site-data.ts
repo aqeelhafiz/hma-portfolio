@@ -8,16 +8,94 @@
 export const SITE_URL = 'https://www.hma.solutions'
 export const EMAIL = 'hafiz.aqeel@hma.solutions'
 export const WHATSAPP_URL = 'https://wa.me/923262851468'
-export const BASED_IN = 'Based in Pakistan, working with clients worldwide'
+/* ------------------------------------------------------------
+   OFFER FACTS
+   One place for the price, delivery time, reply time and the
+   countries we target, so the hero, FAQ, service pages and
+   schema always say the same thing.
+   ------------------------------------------------------------ */
+
+/** Starting price for a standard website, in US dollars. */
+export const WEBSITE_FROM_USD = 500
+/** Delivery time for a standard website. Bigger builds take longer (see FAQ). */
+export const WEBSITE_DELIVERY = 'about 1 week'
+/** Short line used under the hero and on the website service page. */
+export const PRICE_LINE = `Websites from $${WEBSITE_FROM_USD}, live in ${WEBSITE_DELIVERY}`
+
+/**
+ * How fast a new enquiry gets an answer. Shown next to WhatsApp
+ * and the contact form.
+ * TODO(Hafiz): confirm this is a reply time you can keep.
+ */
+export const REPLY_TIME = 'within 24 hours'
+
+/**
+ * Optional booking link (Calendly, Cal.com, Google Calendar booking page).
+ * Leave empty to hide the "Book a call" button.
+ * TODO(Hafiz): add your booking link here if you want one.
+ */
+export const BOOKING_URL = ''
+
+/**
+ * Countries we focus on. Used in the schema (areaServed) and in
+ * the "based in" line.
+ * TODO(Hafiz): confirm or edit this list.
+ */
+export const TARGET_COUNTRIES = ['United Arab Emirates', 'Saudi Arabia', 'United Kingdom', 'United States']
+
+export const BASED_IN =
+  'Based in Pakistan. Working with brands worldwide, with a focus on the UAE, Saudi Arabia, the UK and the US'
+
+/**
+ * Real client feedback, shown on the home page and on the
+ * matching service pages. Never add a review here that a client
+ * did not actually write.
+ */
+export const CLIENT_QUOTES = {
+  james: {
+    name: 'James',
+    service: 'AI Ads · Creative Editing',
+    review:
+      'Honestly, the AI ads turned out way better than I expected. The videos looked real, the editing was clean, and the hooks actually made my products look interesting. Really happy with how they came out.',
+  },
+  waqas: {
+    name: 'Waqas',
+    company: 'WaqasGFX',
+    service: 'Website Design & Development',
+    review:
+      'Hafiz Aqeel did a great job with my website. I wanted something clean but still different from other design portfolios, and he understood the vibe pretty quickly. The animations and overall look came out really nice. Small details made a big difference.',
+  },
+  emma: {
+    name: 'Emma',
+    service: 'AI Ads · Product Videos',
+    review:
+      'The AI video ads came out really good. The product shots looked natural and the editing kept everything interesting without making it feel overdone. Definitely a much better way to show my products on social media.',
+  },
+}
+
+export type ClientQuote = { name: string; company?: string; service: string; review: string }
+
+/**
+ * A before-and-after case study with real numbers.
+ * Only fill this in with results a client has agreed you can share.
+ */
+export type CaseStudy = {
+  client: string
+  before: string
+  after: string
+  /** One measured result, e.g. "Enquiries went from 2 to 9 a month". */
+  result: string
+  href?: string
+}
 
 export const FAQS = [
   {
     q: 'What services do you provide?',
-    a: 'I design and build bespoke high-performance websites, produce AI-powered product and commercial video assets, and engineer creative automation workflows for founders and digital brands.',
+    a: 'I design and build websites and also make AI video ads, so your site and your ads come from one studio and look like one brand. I also build AI web apps and automations for founders and brands.',
   },
   {
-    q: 'How is project pricing determined?',
-    a: 'Pricing is structured on a clear, flat project basis based on technical scope, design complexity, and schedule requirements. You receive an itemized proposal with clear milestones and no hidden surprises.',
+    q: 'How much does a website cost?',
+    a: `A standard website starts from $${WEBSITE_FROM_USD}, and advanced websites cost more. Web apps, AI ad campaigns and automations are priced per project. You get a clear quote with milestones before any work starts, with no hidden costs.`,
   },
   {
     q: 'How do revisions and milestone approvals work?',
@@ -29,7 +107,7 @@ export const FAQS = [
   },
   {
     q: 'How long does a typical project take?',
-    a: 'Timelines vary by scope. A focused portfolio or landing page typically takes 2 to 3 weeks, while custom web applications or multi-asset AI commercial campaigns generally range between 3 to 6 weeks.',
+    a: `A standard website is live in ${WEBSITE_DELIVERY}. Advanced websites, custom web apps and multi-ad AI campaigns generally take 3 to 6 weeks, depending on scope.`,
   },
   {
     q: 'Do you collaborate with international clients?',
@@ -37,7 +115,7 @@ export const FAQS = [
   },
   {
     q: 'How do we start a project?',
-    a: "Reach out via WhatsApp or email with your project overview, timeline, and goals. We'll review your scope and determine the right creative and technical approach.",
+    a: `Send a short brief with the contact form, or message on WhatsApp or email with what you need, your timeline and your goals. You'll get a reply ${REPLY_TIME}.`,
   },
 ]
 
@@ -52,6 +130,19 @@ export type ServicePageData = {
   eyebrow: string
   h1: string
   intro: string
+  /** One plain line on what the AI actually does in this service. */
+  aiDoes: string
+  /** Optional price or timing line shown under the intro. */
+  priceNote?: string
+  /** Real client quotes for this service. */
+  quotes: ClientQuote[]
+  /**
+   * Before-and-after case study. Left empty until there is a real
+   * one to share; the section is hidden while this is null.
+   */
+  caseStudy: CaseStudy | null
+  /** Optional list of example jobs this service can do (examples, not past projects). */
+  examples?: string[]
   forWho: string[]
   deliverables: string[]
   tools: string[]
@@ -77,6 +168,13 @@ export const SERVICE_PAGES: ServicePageData[] = [
     h1: 'AI website design and development services',
     intro:
       'HMA Solutions offers AI website design and development for founders, creators and businesses. You get a custom website, not a template, built with Next.js, React and AI-assisted workflows. You work directly with Hafiz Muhammad Aqeel, the person who designs and codes it.',
+    aiDoes:
+      'AI speeds up the first drafts of layouts, copy and code. Every page is then designed for your brand, checked by hand and reviewed by you before it goes live.',
+    priceNote: `${PRICE_LINE}. Advanced websites cost more.`,
+    quotes: [CLIENT_QUOTES.waqas],
+    // TODO(Hafiz): add a real before-and-after with numbers, e.g. a client's old site vs new site and
+    // what changed (enquiries, speed, sales). Leave null until a client agrees you can share it.
+    caseStudy: null,
     forWho: [
       'Founders and brands who want a website that looks different from a template',
       'Creators and studios who need a portfolio that loads fast and feels premium',
@@ -118,10 +216,13 @@ export const SERVICE_PAGES: ServicePageData[] = [
       },
       {
         q: 'How long does a website take?',
-        a: 'A focused portfolio or landing page typically takes 2 to 3 weeks. Larger custom sites and web applications generally take 3 to 6 weeks.',
+        a: `A standard website is live in ${WEBSITE_DELIVERY}. Advanced websites and web applications generally take 3 to 6 weeks.`,
+      },
+      {
+        q: 'How much does a website cost?',
+        a: `A standard website starts from $${WEBSITE_FROM_USD}. Advanced websites with more pages or custom features cost more, and you get a clear quote before work starts.`,
       },
       OWNERSHIP_FAQ,
-      PRICING_FAQ,
       INTERNATIONAL_FAQ,
     ],
     inquiryMessage: "Hi HMA, I'd like to discuss a website project.",
@@ -137,6 +238,12 @@ export const SERVICE_PAGES: ServicePageData[] = [
     h1: 'AI video ads and product videos for brands',
     intro:
       'HMA Solutions makes AI video ads for ecommerce and product brands: AI product videos and commercials, UGC-style ads and photorealistic CGI product visuals. Each ad is made for social media, with cuts for Reels, TikTok, Shorts and YouTube.',
+    aiDoes:
+      'AI generates the video shots and product visuals from your product and brief. I write the script and hook, pick the best shots, edit the ad and add the sound.',
+    quotes: [CLIENT_QUOTES.james, CLIENT_QUOTES.emma],
+    // TODO(Hafiz): add a real result from a client ad, e.g. old ad vs AI ad and the change in
+    // views, click rate or sales. Leave null until a client agrees you can share it.
+    caseStudy: null,
     forWho: [
       'Ecommerce brands that need fresh ad creative without a full film shoot',
       'Product brands launching on Instagram, TikTok or YouTube',
@@ -182,7 +289,10 @@ export const SERVICE_PAGES: ServicePageData[] = [
         q: 'What formats do I get?',
         a: 'You get a 4K master cut plus social versions in 9:16 (Reels, TikTok, Shorts) and 16:9 (YouTube and websites), with sound design.',
       },
-      OWNERSHIP_FAQ,
+      {
+        q: 'Who owns the final ads?',
+        a: 'You own the final video files, cuts and stills once the project is complete and paid, and you can run them as ads on any platform.',
+      },
       INTERNATIONAL_FAQ,
     ],
     inquiryMessage: "Hi HMA, I'd like to discuss an AI ad campaign.",
@@ -198,6 +308,21 @@ export const SERVICE_PAGES: ServicePageData[] = [
     h1: 'AI automation services and AI agents for business',
     intro:
       'HMA Solutions is an AI automation agency that builds custom AI agents, AI workflow automations and AI content pipelines. The goal is simple: take repeated manual work off your team so you can produce more with the same people.',
+    aiDoes:
+      'AI handles the steps that need reading or writing, like sorting messages, drafting replies or summing up reports. The rest is regular automation that moves data between your tools.',
+    quotes: [],
+    // TODO(Hafiz): add a real automation you built, with the hours or steps it saves each week.
+    // Leave null until a client agrees you can share it.
+    caseStudy: null,
+    // TODO(Hafiz): add a starting price for automations if you want one shown (e.g. priceNote: 'Automations from $___').
+    examples: [
+      'New leads from your website or WhatsApp saved to a sheet or CRM, with a reply drafted',
+      'Replies drafted for the questions customers ask most',
+      'A weekly sales or ad report sent to your inbox',
+      'Social posts published on schedule from a content sheet',
+      'Payment and invoice reminders sent on time',
+      'Product descriptions and ad captions written in your set format',
+    ],
     forWho: [
       'Teams that repeat the same tasks every day by hand',
       'Brands that need more content than their team can produce',
@@ -247,6 +372,12 @@ export const SERVICE_PAGES: ServicePageData[] = [
     h1: 'AI web app development services',
     intro:
       'HMA Solutions is an AI app development company focused on web apps. It builds full-stack applications with generative AI features and clean, modern interfaces. From first idea to launch, you work directly with the person who designs and builds your app.',
+    aiDoes:
+      'AI models like Claude or ChatGPT are connected to your app for features such as chat, writing, search or summaries. The app around them is designed and coded for your users.',
+    quotes: [],
+    // TODO(Hafiz): add a real web app you built, with what it does and one measured result.
+    // Leave null until a client agrees you can share it.
+    caseStudy: null,
     forWho: [
       'Founders turning an AI idea into a working product',
       'Businesses adding AI features to an internal tool or client portal',

@@ -2,9 +2,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
   BASED_IN,
+  BOOKING_URL,
   EMAIL,
+  REPLY_TIME,
   SERVICE_PAGES,
   SITE_URL,
+  TARGET_COUNTRIES,
   WHATSAPP_URL,
   type ServicePageData,
 } from '@/lib/site-data'
@@ -48,7 +51,7 @@ function serviceJsonLd(page: ServicePageData) {
         description: page.metaDescription,
         url,
         provider: { '@id': `${SITE_URL}/#organization` },
-        areaServed: 'Worldwide',
+        areaServed: TARGET_COUNTRIES.map((name) => ({ '@type': 'Country', name })),
       },
       {
         '@type': 'BreadcrumbList',
@@ -121,6 +124,9 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
           <p className="mt-5 sm:mt-7 max-w-[680px] text-[15px] sm:text-[18px] leading-[1.6] text-[#536174]">
             {page.intro}
           </p>
+          {page.priceNote && (
+            <p className="mt-4 text-[15px] sm:text-[16px] font-medium text-[#15202F]">{page.priceNote}</p>
+          )}
           <p className="mt-3 text-[13px] sm:text-[14px] text-[#6B7280]">{BASED_IN}.</p>
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <a
@@ -131,9 +137,23 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
             >
               Discuss your project on WhatsApp
             </a>
-            <a href={`mailto:${EMAIL}`} className="text-[14px] font-medium text-[#15202F] underline decoration-black/20 underline-offset-4 hover:decoration-[#15202F]">
-              or email {EMAIL}
-            </a>
+            <Link href="/#contact" className="text-[14px] font-medium text-[#15202F] underline decoration-black/20 underline-offset-4 hover:decoration-[#15202F]">
+              or send a short brief
+            </Link>
+            {BOOKING_URL && (
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="text-[14px] font-medium text-[#15202F] underline decoration-black/20 underline-offset-4 hover:decoration-[#15202F]">
+                Book a call
+              </a>
+            )}
+          </div>
+          <p className="mt-3 text-[13px] text-[#6B7280]">Replies {REPLY_TIME}.</p>
+        </section>
+
+        {/* What the AI actually does */}
+        <section className={`${CONTAINER} mt-14 sm:mt-20`}>
+          <div className="rounded-[20px] border border-black/[0.08] bg-white/70 p-5 sm:p-7 max-w-[820px]">
+            <h2 className="text-[13px] font-medium uppercase tracking-[0.16em] text-[#536174]">What the AI actually does</h2>
+            <p className="mt-3 text-[15px] sm:text-[17px] leading-[1.6] text-[#15202F]">{page.aiDoes}</p>
           </div>
         </section>
 
@@ -159,6 +179,20 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
             </p>
           </div>
         </section>
+
+        {/* Examples */}
+        {page.examples && page.examples.length > 0 && (
+          <section className={`${CONTAINER} mt-16 sm:mt-24`}>
+            <SectionTitle>Examples of what can be automated</SectionTitle>
+            <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {page.examples.map((item) => (
+                <li key={item} className="rounded-[16px] border border-black/[0.08] bg-white/70 px-4 py-3.5 text-[14.5px] leading-[1.5] text-[#536174]">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* Process */}
         <section className={`${CONTAINER} mt-16 sm:mt-24`}>
@@ -199,6 +233,47 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
           </section>
         )}
 
+        {/* Proof: real case study and client quotes for this service */}
+        {(page.caseStudy || page.quotes.length > 0) && (
+          <section className={`${CONTAINER} mt-16 sm:mt-24`}>
+            <SectionTitle>Proof</SectionTitle>
+            {page.caseStudy && (
+              <article className="mt-6 rounded-[20px] border border-black/[0.08] bg-white/70 p-5 sm:p-7">
+                <h3 className="text-[18px] font-medium text-[#15202F]">{page.caseStudy.client}</h3>
+                <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#6B7280]">Before</p>
+                    <p className="mt-1.5 text-[14.5px] leading-[1.55] text-[#536174]">{page.caseStudy.before}</p>
+                  </div>
+                  <div>
+                    <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#6B7280]">After</p>
+                    <p className="mt-1.5 text-[14.5px] leading-[1.55] text-[#536174]">{page.caseStudy.after}</p>
+                  </div>
+                </div>
+                <p className="mt-4 text-[16px] font-medium text-[#15202F]">{page.caseStudy.result}</p>
+                {page.caseStudy.href && (
+                  <a href={page.caseStudy.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-[13.5px] font-medium text-[#15202F] underline decoration-black/20 underline-offset-4 hover:decoration-[#15202F]">
+                    See the project
+                  </a>
+                )}
+              </article>
+            )}
+            {page.quotes.length > 0 && (
+              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {page.quotes.map((q) => (
+                  <figure key={q.name} className="rounded-[20px] border border-black/[0.08] bg-white/70 p-5 sm:p-6">
+                    <blockquote className="text-[14.5px] sm:text-[15px] leading-[1.6] text-[#15202F]">&ldquo;{q.review}&rdquo;</blockquote>
+                    <figcaption className="mt-3 text-[13px] text-[#6B7280]">
+                      {q.name}
+                      {q.company ? `, ${q.company}` : ''} · {q.service}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
+
         {/* FAQ */}
         <section className={`${CONTAINER} mt-16 sm:mt-24`}>
           <SectionTitle>Questions, answered</SectionTitle>
@@ -220,7 +295,7 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
           <div className="rounded-[28px] border border-black/[0.08] bg-white/70 p-6 sm:p-10">
             <SectionTitle>Have a project in mind?</SectionTitle>
             <p className="mt-3 max-w-[560px] text-[15px] leading-[1.6] text-[#536174]">
-              Send your idea, timeline and goals on WhatsApp or email, and you&apos;ll hear back from Hafiz directly.
+              Send your idea, timeline and goals on WhatsApp, email or the short form on the home page. You&apos;ll hear back from Hafiz directly, {REPLY_TIME}.
             </p>
             <a
               href={inquiry}
