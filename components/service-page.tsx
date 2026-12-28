@@ -180,10 +180,39 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
           </div>
         </section>
 
+        {/* Business types */}
+        {page.businessTypes && page.businessTypes.length > 0 && (
+          <section className={`${CONTAINER} mt-16 sm:mt-24`}>
+            <SectionTitle>Businesses it fits</SectionTitle>
+            <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {page.businessTypes.map((b) => (
+                <li key={b.name} className="rounded-[20px] border border-black/[0.08] bg-white/70 p-5">
+                  <h3 className="text-[16px] font-medium text-[#15202F]">{b.name}</h3>
+                  <p className="mt-2 text-[14px] leading-[1.55] text-[#536174]">{b.text}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {/* Longer explainer sections */}
+        {page.details?.map((d) => (
+          <section key={d.title} className={`${CONTAINER} mt-16 sm:mt-24`}>
+            <div className="max-w-[760px]">
+              <SectionTitle>{d.title}</SectionTitle>
+              <div className="mt-5 space-y-4 text-[15px] sm:text-[16px] leading-[1.65] text-[#536174]">
+                {d.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            </div>
+          </section>
+        ))}
+
         {/* Examples */}
         {page.examples && page.examples.length > 0 && (
           <section className={`${CONTAINER} mt-16 sm:mt-24`}>
-            <SectionTitle>Examples of what can be automated</SectionTitle>
+            <SectionTitle>{page.examplesTitle ?? 'Examples of what can be automated'}</SectionTitle>
             <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {page.examples.map((item) => (
                 <li key={item} className="rounded-[16px] border border-black/[0.08] bg-white/70 px-4 py-3.5 text-[14.5px] leading-[1.5] text-[#536174]">
@@ -310,15 +339,30 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
           {related.length > 0 && (
             <nav aria-label="Related services" className="mt-10">
               <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[#6B7280]">Related services</p>
-              <ul className="mt-3 flex flex-wrap gap-3">
-                {related.map((r) => (
-                  <li key={r.slug}>
-                    <Link href={`/${r.slug}`} className="inline-block rounded-full border border-black/[0.1] bg-white/70 px-4 py-2 text-[14px] font-medium text-[#15202F] hover:border-black/30">
-                      {r.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              {page.relatedText ? (
+                <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {related.map((r) => (
+                    <li key={r.slug}>
+                      <Link href={`/${r.slug}`} className="block h-full rounded-[20px] border border-black/[0.08] bg-white/70 p-5 hover:border-black/30">
+                        <span className="text-[16px] font-medium text-[#15202F]">{r.name}</span>
+                        {page.relatedText?.[r.slug] && (
+                          <span className="mt-2 block text-[14px] leading-[1.55] text-[#536174]">{page.relatedText[r.slug]}</span>
+                        )}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <ul className="mt-3 flex flex-wrap gap-3">
+                  {related.map((r) => (
+                    <li key={r.slug}>
+                      <Link href={`/${r.slug}`} className="inline-block rounded-full border border-black/[0.1] bg-white/70 px-4 py-2 text-[14px] font-medium text-[#15202F] hover:border-black/30">
+                        {r.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </nav>
           )}
         </section>
