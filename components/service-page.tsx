@@ -19,6 +19,7 @@ export function serviceMetadata(page: ServicePageData): Metadata {
   return {
     title: page.metaTitle,
     description: page.metaDescription,
+    keywords: ['HMA Solutions', ...page.keywords],
     alternates: { canonical: url },
     openGraph: {
       title: page.metaTitle,
@@ -33,6 +34,8 @@ export function serviceMetadata(page: ServicePageData): Metadata {
       card: 'summary_large_image',
       title: page.metaTitle,
       description: page.metaDescription,
+      creator: '@hmasolution',
+      site: '@hmasolution',
       images: ['/og-image.png'],
     },
   }
@@ -44,17 +47,51 @@ function serviceJsonLd(page: ServicePageData) {
     '@context': 'https://schema.org',
     '@graph': [
       {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: page.metaTitle,
+        description: page.metaDescription,
+        inLanguage: 'en-US',
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: { '@id': `${url}#service` },
+        mainEntity: { '@id': `${url}#service` },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE_URL}/og-image.png` },
+      },
+      {
         '@type': 'Service',
         '@id': `${url}#service`,
-        name: page.h1.charAt(0).toUpperCase() + page.h1.slice(1),
+        name: page.serviceName,
         serviceType: page.name,
         description: page.metaDescription,
         url,
+        mainEntityOfPage: { '@id': `${url}#webpage` },
         provider: { '@id': `${SITE_URL}/#organization` },
-        areaServed: TARGET_COUNTRIES.map((name) => ({ '@type': 'Country', name })),
+        areaServed: [
+          ...TARGET_COUNTRIES.map((name) => ({ '@type': 'Country', name })),
+          'Worldwide',
+        ],
+        audience: { '@type': 'BusinessAudience', audienceType: 'Founders, startups, ecommerce brands and small businesses' },
+        ...(page.priceFromUsd
+          ? {
+              offers: {
+                '@type': 'Offer',
+                url,
+                priceCurrency: 'USD',
+                priceSpecification: {
+                  '@type': 'PriceSpecification',
+                  minPrice: page.priceFromUsd,
+                  priceCurrency: 'USD',
+                },
+              },
+            }
+          : {}),
       },
       {
         '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
           { '@type': 'ListItem', position: 2, name: page.name, item: url },
@@ -62,6 +99,8 @@ function serviceJsonLd(page: ServicePageData) {
       },
       {
         '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        isPartOf: { '@id': `${url}#webpage` },
         mainEntity: page.faqs.map((f) => ({
           '@type': 'Question',
           name: f.q,
@@ -70,6 +109,27 @@ function serviceJsonLd(page: ServicePageData) {
       },
     ],
   }
+}
+
+/**
+ * Renders a paragraph where [link text](/path) becomes an internal link,
+ * styled like the other text links on the page.
+ */
+function LinkedText({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\(\/[^)]*\))/g)
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = part.match(/^\[([^\]]+)\]\((\/[^)]*)\)$/)
+        if (!m) return part
+        return (
+          <Link key={i} href={m[2]} className="font-medium text-[#15202F] underline decoration-black/20 underline-offset-4 hover:decoration-[#15202F]">
+            {m[1]}
+          </Link>
+        )
+      })}
+    </>
+  )
 }
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
@@ -202,7 +262,9 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
               <SectionTitle>{d.title}</SectionTitle>
               <div className="mt-5 space-y-4 text-[15px] sm:text-[16px] leading-[1.65] text-[#536174]">
                 {d.paragraphs.map((p) => (
-                  <p key={p}>{p}</p>
+                  <p key={p}>
+                    <LinkedText text={p} />
+                  </p>
                 ))}
               </div>
             </div>

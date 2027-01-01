@@ -3352,15 +3352,54 @@ function TestimonialsSection() {
    PAGE ROOT
    ============================================================ */
 
-const HOME_FAQ_JSON_LD = {
+/**
+ * Upload time of a Cloudinary video, read from the version number in its URL
+ * (v<unix seconds>), so the structured data uses the real upload date.
+ */
+function cloudinaryUploadDate(src: string): string | undefined {
+  const m = src.match(/\/v(\d{10})\//)
+  return m ? new Date(Number(m[1]) * 1000).toISOString() : undefined
+}
+
+const HOME_JSON_LD = {
   '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  '@id': 'https://www.hma.solutions/#faq',
-  mainEntity: FAQS.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': 'https://www.hma.solutions/#webpage',
+      url: 'https://www.hma.solutions/',
+      name: 'AI Websites, Video Ads & Automation | HMA Solutions',
+      description:
+        'HMA Solutions builds custom websites, creates AI video ads and automates business workflows for founders, startups and ecommerce brands worldwide.',
+      inLanguage: 'en-US',
+      isPartOf: { '@id': 'https://www.hma.solutions/#website' },
+      about: { '@id': 'https://www.hma.solutions/#organization' },
+      primaryImageOfPage: { '@type': 'ImageObject', url: 'https://www.hma.solutions/og-image.png' },
+      hasPart: SERVICE_PAGES.map((p) => ({ '@id': `https://www.hma.solutions/${p.slug}#webpage` })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': 'https://www.hma.solutions/#faq',
+      isPartOf: { '@id': 'https://www.hma.solutions/#webpage' },
+      mainEntity: FAQS.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+    // Portfolio videos shown in the Selected Work section.
+    ...SELECTED_PROJECTS.filter((p) => p.poster && cloudinaryUploadDate(p.src)).map((p) => ({
+      '@type': 'VideoObject',
+      '@id': `https://www.hma.solutions/#video-${p.n}`,
+      name: `${p.title}: ${p.tag}`,
+      description: p.description,
+      thumbnailUrl: p.poster,
+      contentUrl: p.src,
+      uploadDate: cloudinaryUploadDate(p.src),
+      isPartOf: { '@id': 'https://www.hma.solutions/#webpage' },
+      publisher: { '@id': 'https://www.hma.solutions/#organization' },
+    })),
+  ],
 }
 
 /* ============================================================
@@ -3481,7 +3520,7 @@ export default function HomePage() {
     <main className="relative min-h-screen bg-transparent text-[#15202F]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_FAQ_JSON_LD) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_JSON_LD) }}
       />
       <Nav />
       <Hero />

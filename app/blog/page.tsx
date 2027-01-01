@@ -10,6 +10,25 @@ export const metadata: Metadata = {
   description:
     'Guides from HMA Solutions on websites, AI video ads and automation for founders and small brands.',
   alternates: { canonical: `${SITE_URL}/blog` },
+  openGraph: {
+    title: 'Blog: Websites, AI Video Ads & Automation | HMA Solutions',
+    description:
+      'Guides from HMA Solutions on websites, AI video ads and automation for founders and small brands.',
+    type: 'website',
+    url: `${SITE_URL}/blog`,
+    siteName: 'HMA Solutions',
+    locale: 'en_US',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'HMA Solutions blog' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Blog: Websites, AI Video Ads & Automation | HMA Solutions',
+    description:
+      'Guides from HMA Solutions on websites, AI video ads and automation for founders and small brands.',
+    creator: '@hmasolution',
+    site: '@hmasolution',
+    images: ['/og-image.png'],
+  },
   // Keep an empty blog out of Google until the first post is live.
   robots: POSTS.length === 0 ? { index: false, follow: true } : undefined,
 }

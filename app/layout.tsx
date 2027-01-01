@@ -23,24 +23,27 @@ const instrumentSerif = Instrument_Serif({
   display: 'swap',
 })
 
+// Plain, factual summary of the business, used in the structured data so
+// search engines and AI assistants describe HMA Solutions the same way.
+const ORG_DESCRIPTION =
+  'HMA Solutions is an AI creative studio founded by Hafiz Muhammad Aqeel. It designs custom websites, makes AI video ads and builds AI web apps and workflow automations for founders, startups, ecommerce brands and small businesses worldwide.'
+
+const HOME_TITLE = 'AI Websites, Video Ads & Automation | HMA Solutions'
+const HOME_DESCRIPTION =
+  'HMA Solutions builds custom websites, creates AI video ads and automates business workflows for founders, startups and ecommerce brands worldwide.'
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.hma.solutions'),
-  title: 'AI Website Design, AI Video Ads & Automation | HMA Solutions',
-  description:
-    'Websites and AI video ads from one studio. HMA Solutions builds websites from $500, makes AI product video ads, and builds AI web apps and automations for brands worldwide.',
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   keywords: [
     'HMA Solutions',
+    'AI creative studio',
+    'AI website design',
+    'AI video ads',
+    'AI automation services',
+    'AI web app development',
     'Hafiz Muhammad Aqeel',
-    'AI Web Design',
-    'AI Web Applications',
-    'AI Agents',
-    'Workflow Automation',
-    'AI Commercials',
-    'AI Video Ads',
-    'AI Product Commercials',
-    'AI Website Design',
-    'Creative Developer',
-    'Next.js Developer',
   ],
   authors: [{ name: 'Hafiz Muhammad Aqeel', url: 'https://www.hma.solutions' }],
   creator: 'Hafiz Muhammad Aqeel',
@@ -61,9 +64,8 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: 'AI Website Design, AI Video Ads & Automation | HMA Solutions',
-    description:
-      'Websites and AI video ads from one studio. HMA Solutions builds websites from $500, makes AI product video ads, and builds AI web apps and automations for brands worldwide.',
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     type: 'website',
     url: 'https://www.hma.solutions/',
     siteName: 'HMA Solutions',
@@ -73,15 +75,14 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'HMA Solutions — AI Website Design, AI Video Ads & Automation',
+        alt: 'HMA Solutions: AI websites, video ads and automation',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Website Design, AI Video Ads & Automation | HMA Solutions',
-    description:
-      'Websites and AI video ads from one studio. HMA Solutions builds websites from $500, makes AI product video ads, and builds AI web apps and automations for brands worldwide.',
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     creator: '@hmasolution',
     site: '@hmasolution',
     images: ['/og-image.png'],
@@ -103,19 +104,24 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'Organization',
+      // One entity for the business: an Organization that is also a
+      // ProfessionalService (a LocalBusiness type), so search engines see
+      // one HMA Solutions instead of two.
+      '@type': ['Organization', 'ProfessionalService'],
       '@id': 'https://www.hma.solutions/#organization',
       name: 'HMA Solutions',
       url: 'https://www.hma.solutions/',
       email: 'hafiz.aqeel@hma.solutions',
       description:
-        "HMA Solutions designs websites and makes AI video ads in one studio, so a brand's site and ads match. It also builds AI web apps and business automations.",
+        ORG_DESCRIPTION,
       logo: {
         '@type': 'ImageObject',
         url: 'https://www.hma.solutions/images/hma_logo_exact@2x.png',
         caption: 'HMA Solutions Logo',
       },
       image: 'https://www.hma.solutions/og-image.png',
+      telephone: '+923262851468',
+      priceRange: `From $${WEBSITE_FROM_USD}`,
       founder: {
         '@id': 'https://www.hma.solutions/#founder',
       },
@@ -148,6 +154,70 @@ const jsonLd = {
         telephone: '+923262851468',
         availableLanguage: ['English', 'Urdu'],
       },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'HMA Solutions Services',
+        itemListElement: [
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              '@id': `${SITE_URL}/ai-website-design#service`,
+              name: 'Custom website design and development',
+              url: `${SITE_URL}/ai-website-design`,
+              description:
+                'Custom, mobile-friendly Next.js websites for founders and small businesses, designed in Figma and coded in TypeScript.',
+            },
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              minPrice: WEBSITE_FROM_USD,
+              priceCurrency: 'USD',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              '@id': `${SITE_URL}/ai-web-apps#service`,
+              name: 'AI web app development',
+              url: `${SITE_URL}/ai-web-apps`,
+              description:
+                'Custom AI web applications, such as client portals and internal tools, built with Next.js, Node.js and Python.',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              '@id': `${SITE_URL}/ai-automation#service`,
+              name: 'AI workflow automation and custom AI agents',
+              url: `${SITE_URL}/ai-automation`,
+              description:
+                'Custom AI agents and workflow automations that connect business tools and reduce manual work.',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              '@id': `${SITE_URL}/ai-video-ads#service`,
+              name: 'AI video ads and AI commercials',
+              url: `${SITE_URL}/ai-video-ads`,
+              description:
+                'AI commercials, UGC-style ads and product videos for ecommerce brands, in 4K with 9:16 and 16:9 versions.',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Digital Branding & Creative Solutions',
+              description:
+                'Comprehensive digital identity design, visual hierarchy, and cohesive brand storytelling.',
+            },
+          },
+        ],
+      },
     },
     {
       '@type': 'Person',
@@ -171,93 +241,13 @@ const jsonLd = {
       '@id': 'https://www.hma.solutions/#website',
       url: 'https://www.hma.solutions/',
       name: 'HMA Solutions',
+      alternateName: 'hma.solutions',
       publisher: {
         '@id': 'https://www.hma.solutions/#organization',
       },
       description:
-        "HMA Solutions designs websites and makes AI video ads in one studio, so a brand's site and ads match. It also builds AI web apps and business automations.",
+        ORG_DESCRIPTION,
       inLanguage: 'en-US',
-    },
-    {
-      '@type': 'ProfessionalService',
-      '@id': 'https://www.hma.solutions/#service',
-      name: 'HMA Solutions',
-      url: 'https://www.hma.solutions/',
-      email: 'hafiz.aqeel@hma.solutions',
-      telephone: '+923262851468',
-      image: 'https://www.hma.solutions/og-image.png',
-      priceRange: `From $${WEBSITE_FROM_USD}`,
-      parentOrganization: {
-        '@id': 'https://www.hma.solutions/#organization',
-      },
-      areaServed: [
-        ...TARGET_COUNTRIES.map((name) => ({ '@type': 'Country', name })),
-        'Worldwide',
-      ],
-      address: {
-        '@type': 'PostalAddress',
-        addressCountry: 'PK',
-      },
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'HMA Solutions Services',
-        itemListElement: [
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Premium Website Design & Development',
-              url: `${SITE_URL}/ai-website-design`,
-              description:
-                'Bespoke, high-performance interactive websites built with Next.js, React, and modern motion.',
-            },
-            priceSpecification: {
-              '@type': 'PriceSpecification',
-              minPrice: WEBSITE_FROM_USD,
-              priceCurrency: 'USD',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'AI-Powered Web Applications',
-              url: `${SITE_URL}/ai-web-apps`,
-              description:
-                'Intelligent full-stack web applications with generative AI capabilities and modern user interfaces.',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'AI Agents & Business Automation',
-              url: `${SITE_URL}/ai-automation`,
-              description:
-                'Custom autonomous AI agents, workflow automations, and operational integrations.',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'AI-Generated Commercials & Advertisements',
-              url: `${SITE_URL}/ai-video-ads`,
-              description:
-                'Cinematic AI-generated video campaigns, 3D product visuals, and vertical social reels.',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Digital Branding & Creative Solutions',
-              description:
-                'Comprehensive digital identity design, visual hierarchy, and cohesive brand storytelling.',
-            },
-          },
-        ],
-      },
     },
   ],
 }

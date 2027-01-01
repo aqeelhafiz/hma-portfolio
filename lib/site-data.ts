@@ -125,6 +125,10 @@ export type ServicePageData = {
   name: string
   /** <title> tag, under ~60 characters */
   metaTitle: string
+  /** Service name used in structured data (schema.org Service). */
+  serviceName: string
+  /** Search keywords this page is written for, first one is the primary keyword. */
+  keywords: string[]
   /** Meta description, under ~160 characters */
   metaDescription: string
   eyebrow: string
@@ -134,6 +138,8 @@ export type ServicePageData = {
   aiDoes: string
   /** Optional price or timing line shown under the intro. */
   priceNote?: string
+  /** Verified starting price in US dollars, used in structured data. Leave out if there is none. */
+  priceFromUsd?: number
   /** Real client quotes for this service. */
   quotes: ClientQuote[]
   /**
@@ -147,7 +153,10 @@ export type ServicePageData = {
   examplesTitle?: string
   /** Business types this service fits, each with one line on what it does for them. */
   businessTypes?: { name: string; text: string }[]
-  /** Longer explainer sections, plain paragraphs. No results or prices that are not real. */
+  /**
+   * Longer explainer sections, plain paragraphs. No results or prices that are not real.
+   * A paragraph may link to another page with [link text](/path).
+   */
   details?: { title: string; paragraphs: string[] }[]
   /** One line per related service, shown beside its link. Keyed by slug. */
   relatedText?: Record<string, string>
@@ -163,22 +172,31 @@ export type ServicePageData = {
 
 const OWNERSHIP_FAQ = FAQS[3]
 const INTERNATIONAL_FAQ = FAQS[5]
-const PRICING_FAQ = FAQS[1]
 
 export const SERVICE_PAGES: ServicePageData[] = [
   {
     slug: 'ai-website-design',
     name: 'AI Website Design',
-    metaTitle: 'AI Website Design Services, Custom Built | HMA Solutions',
+    metaTitle: 'Custom Website Design Firm | HMA Solutions',
     metaDescription:
-      'AI website design services for founders and brands: custom, fast, mobile-friendly Next.js websites, designed in Figma. You own the code.',
+      `Get a custom, mobile-friendly website from HMA Solutions. We build fast Next.js websites for founders and small businesses, starting at $${WEBSITE_FROM_USD}.`,
+    serviceName: 'Custom website design and development',
+    keywords: [
+      'custom website design firm',
+      'small business web design service',
+      'affordable web design services',
+      'custom website design and development',
+      'custom Next.js websites',
+      'AI website design',
+    ],
     eyebrow: 'Website Design & Development',
-    h1: 'AI website design and development services',
+    h1: 'Custom website design and development firm',
     intro:
-      'HMA Solutions offers AI website design and development for founders, creators and businesses. You get a custom website, not a template, built with Next.js, React and AI-assisted workflows. You work directly with Hafiz Muhammad Aqeel, the person who designs and codes it.',
+      'HMA Solutions is a custom website design firm for founders, small businesses and brands. You get a custom website, not a template, built with Next.js, React and AI-assisted workflows. You work directly with Hafiz Muhammad Aqeel, the person who designs and codes it.',
     aiDoes:
       'AI speeds up the first drafts of layouts, copy and code. Every page is then designed for your brand, checked by hand and reviewed by you before it goes live.',
     priceNote: `${PRICE_LINE}. Advanced websites cost more.`,
+    priceFromUsd: WEBSITE_FROM_USD,
     quotes: [CLIENT_QUOTES.waqas],
     // TODO(Hafiz): add a real before-and-after with numbers, e.g. a client's old site vs new site and
     // what changed (enquiries, speed, sales). Leave null until a client agrees you can share it.
@@ -196,7 +214,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         title: 'What makes it AI website design',
         paragraphs: [
           'AI is used to move faster on the parts that take the most time: first layout ideas, rough copy and the first version of the code. That saves days. It does not replace design. Every page is then designed for your brand in Figma, checked by hand and shown to you before anything goes live.',
-          'This is different from an AI website builder, where a tool fills a template for you. Here you get a custom design and a real Next.js codebase that belongs to you. If you later want new pages, a shop or a booking system, the site can grow with you instead of being rebuilt.',
+          'This is different from an AI website builder, where a tool fills a template for you. Here you get a custom design and a real Next.js codebase that belongs to you. If you later want new pages, a shop or a [booking system](/ai-web-apps), the site can grow with you instead of being rebuilt.',
         ],
       },
       {
@@ -209,7 +227,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       {
         title: 'Built to load fast and be found',
         paragraphs: [
-          'Most visitors arrive on a phone, often from an ad or a Google search. If the page is slow or hard to read, they leave. So each site is designed for mobile first, tested on real screen sizes and tuned for speed before launch.',
+          'Most visitors arrive on a phone, often from [an ad](/ai-video-ads) or a Google search. If the page is slow or hard to read, they leave. So each site is designed for mobile first, tested on real screen sizes and tuned for speed before launch.',
           'Every page also gets the SEO basics: clear titles and descriptions, a proper heading structure and structured data that helps Google understand your business. This gives your site a strong base. Ranking well over time also depends on your content, your reviews and links from other sites.',
         ],
       },
@@ -262,15 +280,15 @@ export const SERVICE_PAGES: ServicePageData[] = [
         a: 'No. Each site is designed and coded for the client, and you get the Next.js codebase.',
       },
       {
-        q: 'Is SEO included in the website?',
-        a: 'Basic SEO setup is included: page titles, descriptions and structured data. The site is also tested on mobile and desktop and tuned for speed before launch.',
+        q: 'What is included in custom website design?',
+        a: 'A custom design made in Figma, a Next.js and TypeScript codebase, mobile and desktop versions, basic SEO setup (titles, descriptions and structured data), a contact form or WhatsApp button, and launch with your domain connected.',
       },
       {
-        q: 'How long does a website take?',
+        q: 'How long does custom website development take?',
         a: `A standard website is live in ${WEBSITE_DELIVERY}. Advanced websites and web applications generally take 3 to 6 weeks.`,
       },
       {
-        q: 'How much does a website cost?',
+        q: 'How much does a custom website cost?',
         a: `A standard website starts from $${WEBSITE_FROM_USD}. Advanced websites with more pages or custom features cost more, and you get a clear quote before work starts.`,
       },
       {
@@ -294,13 +312,23 @@ export const SERVICE_PAGES: ServicePageData[] = [
   {
     slug: 'ai-video-ads',
     name: 'AI Video Ads',
-    metaTitle: 'AI Video Ads, UGC Ads & Product Videos | HMA Solutions',
+    metaTitle: 'AI Ads Agency for Video & UGC Ads | HMA Solutions',
     metaDescription:
-      'AI video ads for ecommerce and product brands: AI UGC-style ads, product videos and CGI visuals in 4K, with 9:16 and 16:9 versions.',
+      'HMA Solutions creates AI commercials, UGC-style ads and product videos for ecommerce brands running campaigns on Meta, TikTok and other platforms.',
+    serviceName: 'AI video ads and AI commercials',
+    keywords: [
+      'AI ads agency',
+      'AI commercials',
+      'AI UGC ads',
+      'AI video production agency',
+      'AI product videos',
+      'AI video ads for ecommerce',
+      'AI video production company',
+    ],
     eyebrow: 'Product & UGC Commercials',
-    h1: 'AI video ads and product videos for brands',
+    h1: 'AI ads agency for video and UGC ads',
     intro:
-      'HMA Solutions makes AI video ads for ecommerce and product brands: AI product videos and commercials, UGC-style ads and photorealistic CGI product visuals. Each ad is made for social media, with cuts for Reels, TikTok, Shorts and YouTube.',
+      'HMA Solutions is an AI ads agency for ecommerce and product brands. It makes AI commercials, AI UGC ads, AI product videos and photorealistic CGI product visuals. Each ad is made for social media, with cuts for Reels, TikTok, Shorts and YouTube.',
     aiDoes:
       'AI generates the video shots and product visuals from your product and brief. I write the script and hook, pick the best shots, edit the ad and add the sound.',
     quotes: [CLIENT_QUOTES.james, CLIENT_QUOTES.emma],
@@ -329,7 +357,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         title: 'How an AI video ad is made',
         paragraphs: [
           'It starts with your product and your goal. We agree on who the ad is for, where it will run and what the viewer should do next. Then I write the script and the hook, because the first seconds decide whether people stop scrolling.',
-          'AI tools generate the video shots and product visuals from your product photos and the brief. I pick the best shots, edit them into an ad, and add music, sound effects and text. Your own clips can be mixed in too. You review the cut and ask for changes before the final files are made.',
+          'AI tools generate the video shots and product visuals from your product photos and the brief. I pick the best shots, edit them into an ad, and add music, sound effects and text. Your own clips can be mixed in too. You review the cut and ask for changes before the final files are made. The same visuals can also be used on [your website](/ai-website-design).',
         ],
       },
       {
@@ -387,8 +415,12 @@ export const SERVICE_PAGES: ServicePageData[] = [
     ],
     faqs: [
       {
-        q: 'Do AI video ads need a film shoot?',
-        a: 'No full film shoot is needed. The shots are generated with AI and CGI, then edited with sound design. We agree on the product, audience and hook in the brief.',
+        q: 'How are AI video ads created?',
+        a: 'We agree on the product, audience, hook and platform in a brief. I write the script, AI tools generate the shots and product visuals from your product photos, and I edit the ad with music, sound effects and text. You review the cut before the final files are made.',
+      },
+      {
+        q: 'Do AI commercials require traditional filming?',
+        a: 'No. No film shoot is needed. The shots are generated with AI and CGI, then edited with sound design. If you already have real footage, it can be mixed in.',
       },
       {
         q: 'Are the UGC-style ads made by real creators?',
@@ -411,16 +443,12 @@ export const SERVICE_PAGES: ServicePageData[] = [
         a: 'Clear photos of your product from a few angles, your logo and brand colours, a link to your store or website, your offer, and any ads you like. The better the product photos, the closer the AI shots look to the real thing.',
       },
       {
-        q: 'Can the ads run on Meta and TikTok?',
+        q: 'Can AI video ads run on Meta and TikTok?',
         a: 'Yes. You get versions sized for Instagram and Facebook Reels, TikTok, YouTube Shorts and YouTube, ready to upload to your ad accounts.',
       },
       {
-        q: 'Can you add a voiceover?',
-        a: 'Yes. A voiceover can be added along with music and sound effects, written to match the script and the hook.',
-      },
-      {
-        q: 'Can you use my own footage?',
-        a: 'Yes. Your own clips can be edited together with AI shots, which works well when you already have some real product or team footage.',
+        q: 'Can you add a voiceover or use my own footage?',
+        a: 'Yes to both. A voiceover can be added along with music and sound effects, written to match the script and the hook. Your own clips can also be edited together with AI shots.',
       },
       INTERNATIONAL_FAQ,
     ],
@@ -430,11 +458,20 @@ export const SERVICE_PAGES: ServicePageData[] = [
   {
     slug: 'ai-automation',
     name: 'AI Automation',
-    metaTitle: 'AI Automation Agency & AI Agent Services | HMA Solutions',
+    metaTitle: 'AI Automation Agency & AI Agents | HMA Solutions',
     metaDescription:
-      'AI automation services for businesses: custom AI agents, AI workflow automation and content pipelines that connect your tools and cut manual work.',
+      'HMA Solutions builds custom AI agents and workflow automations that connect business tools, reduce manual work and streamline daily operations.',
+    serviceName: 'AI workflow automation and custom AI agents',
+    keywords: [
+      'AI automation agency',
+      'AI workflow automation',
+      'custom AI agents',
+      'business process automation',
+      'AI automation services',
+      'AI automation for small businesses',
+    ],
     eyebrow: 'Creative Systems & Automations',
-    h1: 'AI automation services and AI agents for business',
+    h1: 'AI automation agency and custom AI agents',
     intro:
       'HMA Solutions is an AI automation agency that builds custom AI agents, AI workflow automations and AI content pipelines. The goal is simple: take repeated manual work off your team so you can produce more with the same people.',
     aiDoes:
@@ -465,7 +502,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         title: 'Start with one workflow',
         paragraphs: [
           'The best first automation is a task your team repeats every day and already does the same way each time. We map it step by step, build it, and run it with your real data.',
-          'Once it works and you can see the time it saves, we move to the next one. This keeps the cost low, shows value early and avoids building a large system nobody uses.',
+          'Once it works and you can see the time it saves, we move to the next one. This keeps the cost low, shows value early and avoids building a large system nobody uses. If a workflow later needs its own screens and logins, it can grow into a [web app](/ai-web-apps).',
         ],
       },
       {
@@ -517,7 +554,11 @@ export const SERVICE_PAGES: ServicePageData[] = [
     work: [],
     faqs: [
       {
-        q: 'What is AI workflow automation?',
+        q: 'What does an AI automation agency do?',
+        a: 'It finds the repeated manual work in a business and builds systems that do it automatically. HMA Solutions maps your workflow, builds custom AI agents and automations that connect your existing tools, tests them with your real data and supports them after launch.',
+      },
+      {
+        q: 'How does AI workflow automation work?',
         a: 'It connects your tools so repeated steps run on their own, with AI used where a step involves reading, sorting or writing content.',
       },
       {
@@ -525,7 +566,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         a: 'The work starts from the tools you already use. The automation is built to connect with them and tested with your real data.',
       },
       {
-        q: 'What can be automated?',
+        q: 'What business processes can AI automate?',
         a: 'Repeated tasks that follow clear steps, like moving data between tools, sorting messages, preparing reports or producing content in a set format, are good places to start.',
       },
       {
@@ -545,7 +586,6 @@ export const SERVICE_PAGES: ServicePageData[] = [
         a: 'No. Once it is live, your team gets a short walkthrough of how it works and what to do if something looks wrong.',
       },
       OWNERSHIP_FAQ,
-      PRICING_FAQ,
       INTERNATIONAL_FAQ,
     ],
     inquiryMessage: "Hi HMA, I'd like to discuss a creative automation project.",
@@ -554,13 +594,21 @@ export const SERVICE_PAGES: ServicePageData[] = [
   {
     slug: 'ai-web-apps',
     name: 'AI Web Apps',
-    metaTitle: 'AI App Development Company for Web Apps | HMA Solutions',
+    metaTitle: 'AI Web App Development Services | HMA Solutions',
     metaDescription:
-      'AI web app development for founders and businesses: full-stack apps with generative AI features, built with Next.js, Node.js and Python.',
+      'Build custom AI-powered web applications with HMA Solutions using Next.js, Node.js and Python for startups and growing businesses.',
+    serviceName: 'AI web app development',
+    keywords: [
+      'AI web app development',
+      'custom AI web applications',
+      'AI application development',
+      'Next.js web app development',
+      'AI web app development services',
+    ],
     eyebrow: 'AI-Powered Web Applications',
     h1: 'AI web app development services',
     intro:
-      'HMA Solutions is an AI app development company focused on web apps. It builds full-stack applications with generative AI features and clean, modern interfaces. From first idea to launch, you work directly with the person who designs and builds your app.',
+      'HMA Solutions offers AI web app development for startups and growing businesses. It builds custom AI web applications with generative AI features and clean, modern interfaces. From first idea to launch, you work directly with the person who designs and builds your app.',
     aiDoes:
       'AI models like Claude or ChatGPT are connected to your app for features such as chat, writing, search or summaries. The app around them is designed and coded for your users.',
     quotes: [],
@@ -603,7 +651,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         title: 'Start with a first version',
         paragraphs: [
           'The fastest way to a useful app is a focused first version: the few features your users need most, built well. You get preview links along the way, so you can try it and give feedback while it is being built.',
-          'Once the first version is live and in use, new features are added based on what your users actually do, not on guesses made at the start.',
+          'Once the first version is live and in use, new features are added based on what your users actually do, not on guesses made at the start. Repeated jobs around the app, like reminders or reports, can be handled by [automations](/ai-automation).',
         ],
       },
       {
@@ -638,12 +686,12 @@ export const SERVICE_PAGES: ServicePageData[] = [
     work: [],
     faqs: [
       {
-        q: 'Can you add AI features to an existing tool or portal?',
-        a: 'Yes. Adding AI features to an internal tool or client portal is one of the things this service covers. We first agree on the problem, the users and the features.',
+        q: 'Can AI features be integrated into existing software?',
+        a: 'Yes. Adding AI features to an existing internal tool or client portal is one of the things this service covers. We first agree on the problem, the users and the features.',
       },
       {
-        q: 'Do you build native mobile apps?',
-        a: 'This service covers web applications, which run in the browser. Get in touch if you are unsure which one your idea needs.',
+        q: 'What technologies are used for AI web apps?',
+        a: 'Next.js, React and TypeScript for the app, Node.js and Python on the server, and AI models like Claude or ChatGPT through their official APIs. These are web apps that run in the browser, not native mobile apps.',
       },
       {
         q: 'How long does an AI web app take?',
@@ -665,8 +713,11 @@ export const SERVICE_PAGES: ServicePageData[] = [
         q: 'Can you keep improving the app after launch?',
         a: 'Yes. Deployment and launch support are included, and new features can be added as your users grow. We agree on ongoing support in the quote.',
       },
+      {
+        q: 'How much does a custom AI web application cost?',
+        a: 'Web apps are priced per project, based on the features in the first version. You get a clear quote with milestones before work starts. AI providers also charge by usage, and we estimate those running costs with you before launch.',
+      },
       OWNERSHIP_FAQ,
-      PRICING_FAQ,
       INTERNATIONAL_FAQ,
     ],
     inquiryMessage: "Hi HMA, I'd like to discuss an AI web app.",
