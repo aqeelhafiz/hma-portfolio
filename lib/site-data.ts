@@ -326,7 +326,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       'AI video production company',
     ],
     eyebrow: 'Product & UGC Commercials',
-    h1: 'AI ads agency for video and UGC ads',
+    h1: 'AI ads agency for video, UGC and product ads',
     intro:
       'HMA Solutions is an AI ads agency for ecommerce and product brands. It makes AI commercials, AI UGC ads, AI product videos and photorealistic CGI product visuals. Each ad is made for social media, with cuts for Reels, TikTok, Shorts and YouTube.',
     aiDoes:
@@ -471,7 +471,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       'AI automation for small businesses',
     ],
     eyebrow: 'Creative Systems & Automations',
-    h1: 'AI automation agency and custom AI agents',
+    h1: 'AI automation agency and AI agents for business',
     intro:
       'HMA Solutions is an AI automation agency that builds custom AI agents, AI workflow automations and AI content pipelines. The goal is simple: take repeated manual work off your team so you can produce more with the same people.',
     aiDoes:
