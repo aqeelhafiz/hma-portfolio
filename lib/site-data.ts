@@ -190,9 +190,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
       'AI website design',
     ],
     eyebrow: 'Website Design & Development',
-    h1: 'Custom website design and development firm',
+    h1: 'Custom web design and development firm',
     intro:
-      'HMA Solutions is a custom website design firm for founders, small businesses and brands. You get a custom website, not a template, built with Next.js, React and AI-assisted workflows. You work directly with Hafiz Muhammad Aqeel, the person who designs and codes it.',
+      'HMA Solutions is a custom website design firm for founders, creators, small businesses and brands. You get a custom website, not a template, built with Next.js, React and AI-assisted workflows. You work directly with Hafiz Muhammad Aqeel, the person who designs and codes it.',
     aiDoes:
       'AI speeds up the first drafts of layouts, copy and code. Every page is then designed for your brand, checked by hand and reviewed by you before it goes live.',
     priceNote: `${PRICE_LINE}. Advanced websites cost more.`,
@@ -280,11 +280,11 @@ export const SERVICE_PAGES: ServicePageData[] = [
         a: 'No. Each site is designed and coded for the client, and you get the Next.js codebase.',
       },
       {
-        q: 'What is included in custom website design?',
+        q: 'What does a custom website include?',
         a: 'A custom design made in Figma, a Next.js and TypeScript codebase, mobile and desktop versions, basic SEO setup (titles, descriptions and structured data), a contact form or WhatsApp button, and launch with your domain connected.',
       },
       {
-        q: 'How long does custom website development take?',
+        q: 'How long does a custom website take?',
         a: `A standard website is live in ${WEBSITE_DELIVERY}. Advanced websites and web applications generally take 3 to 6 weeks.`,
       },
       {
@@ -326,9 +326,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
       'AI video production company',
     ],
     eyebrow: 'Product & UGC Commercials',
-    h1: 'AI ads agency for video, UGC and product ads',
+    h1: 'AI ads agency for video ads, UGC and product ads',
     intro:
-      'HMA Solutions is an AI ads agency for ecommerce and product brands. It makes AI commercials, AI UGC ads, AI product videos and photorealistic CGI product visuals. Each ad is made for social media, with cuts for Reels, TikTok, Shorts and YouTube.',
+      'HMA Solutions is an AI ads agency for ecommerce and product brands: AI product videos and commercials, UGC-style ads and photorealistic CGI product visuals. Each ad is made for social media, with cuts for Reels, TikTok, Shorts and YouTube.',
     aiDoes:
       'AI generates the video shots and product visuals from your product and brief. I write the script and hook, pick the best shots, edit the ad and add the sound.',
     quotes: [CLIENT_QUOTES.james, CLIENT_QUOTES.emma],
@@ -357,7 +357,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         title: 'How an AI video ad is made',
         paragraphs: [
           'It starts with your product and your goal. We agree on who the ad is for, where it will run and what the viewer should do next. Then I write the script and the hook, because the first seconds decide whether people stop scrolling.',
-          'AI tools generate the video shots and product visuals from your product photos and the brief. I pick the best shots, edit them into an ad, and add music, sound effects and text. Your own clips can be mixed in too. You review the cut and ask for changes before the final files are made. The same visuals can also be used on [your website](/ai-website-design).',
+          'AI tools generate the video shots and product visuals from your product photos and the brief. I pick the best shots, edit them into an ad, and add music, sound effects and text. Your own clips can be mixed in too. You review the cut and ask for changes before the final files are made.',
         ],
       },
       {
@@ -419,7 +419,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         a: 'We agree on the product, audience, hook and platform in a brief. I write the script, AI tools generate the shots and product visuals from your product photos, and I edit the ad with music, sound effects and text. You review the cut before the final files are made.',
       },
       {
-        q: 'Do AI commercials require traditional filming?',
+        q: 'Do AI commercials need a film shoot?',
         a: 'No. No film shoot is needed. The shots are generated with AI and CGI, then edited with sound design. If you already have real footage, it can be mixed in.',
       },
       {
@@ -443,11 +443,11 @@ export const SERVICE_PAGES: ServicePageData[] = [
         a: 'Clear photos of your product from a few angles, your logo and brand colours, a link to your store or website, your offer, and any ads you like. The better the product photos, the closer the AI shots look to the real thing.',
       },
       {
-        q: 'Can AI video ads run on Meta and TikTok?',
+        q: 'Can AI ads run on Meta and TikTok?',
         a: 'Yes. You get versions sized for Instagram and Facebook Reels, TikTok, YouTube Shorts and YouTube, ready to upload to your ad accounts.',
       },
       {
-        q: 'Can you add a voiceover or use my own footage?',
+        q: 'Can you use my footage or a voiceover?',
         a: 'Yes to both. A voiceover can be added along with music and sound effects, written to match the script and the hook. Your own clips can also be edited together with AI shots.',
       },
       INTERNATIONAL_FAQ,
@@ -502,7 +502,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         title: 'Start with one workflow',
         paragraphs: [
           'The best first automation is a task your team repeats every day and already does the same way each time. We map it step by step, build it, and run it with your real data.',
-          'Once it works and you can see the time it saves, we move to the next one. This keeps the cost low, shows value early and avoids building a large system nobody uses. If a workflow later needs its own screens and logins, it can grow into a [web app](/ai-web-apps).',
+          'Once it works and you can see the time it saves, we move to the next one. This keeps the cost low, shows value early and avoids building a large system nobody uses.',
         ],
       },
       {
@@ -558,7 +558,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         a: 'It finds the repeated manual work in a business and builds systems that do it automatically. HMA Solutions maps your workflow, builds custom AI agents and automations that connect your existing tools, tests them with your real data and supports them after launch.',
       },
       {
-        q: 'How does AI workflow automation work?',
+        q: 'How does AI automation work?',
         a: 'It connects your tools so repeated steps run on their own, with AI used where a step involves reading, sorting or writing content.',
       },
       {
@@ -566,7 +566,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         a: 'The work starts from the tools you already use. The automation is built to connect with them and tested with your real data.',
       },
       {
-        q: 'What business processes can AI automate?',
+        q: 'What business tasks can AI automate?',
         a: 'Repeated tasks that follow clear steps, like moving data between tools, sorting messages, preparing reports or producing content in a set format, are good places to start.',
       },
       {
@@ -651,7 +651,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         title: 'Start with a first version',
         paragraphs: [
           'The fastest way to a useful app is a focused first version: the few features your users need most, built well. You get preview links along the way, so you can try it and give feedback while it is being built.',
-          'Once the first version is live and in use, new features are added based on what your users actually do, not on guesses made at the start. Repeated jobs around the app, like reminders or reports, can be handled by [automations](/ai-automation).',
+          'Once the first version is live and in use, new features are added based on what your users actually do, not on guesses made at the start.',
         ],
       },
       {
@@ -690,7 +690,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         a: 'Yes. Adding AI features to an existing internal tool or client portal is one of the things this service covers. We first agree on the problem, the users and the features.',
       },
       {
-        q: 'What technologies are used for AI web apps?',
+        q: 'What tech is used for AI web apps?',
         a: 'Next.js, React and TypeScript for the app, Node.js and Python on the server, and AI models like Claude or ChatGPT through their official APIs. These are web apps that run in the browser, not native mobile apps.',
       },
       {
@@ -714,7 +714,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         a: 'Yes. Deployment and launch support are included, and new features can be added as your users grow. We agree on ongoing support in the quote.',
       },
       {
-        q: 'How much does a custom AI web application cost?',
+        q: 'How much does an AI web app cost?',
         a: 'Web apps are priced per project, based on the features in the first version. You get a clear quote with milestones before work starts. AI providers also charge by usage, and we estimate those running costs with you before launch.',
       },
       OWNERSHIP_FAQ,
