@@ -1,24 +1,25 @@
 # HMA Solutions
 
-> HMA Solutions is an AI and web studio founded by Hafiz Muhammad Aqeel. Based in Pakistan, it works with founders and brands worldwide, with a focus on the UAE, Saudi Arabia, the UK and the US. It designs websites and makes AI video ads in one studio, so a brand's site and ads match. It also builds AI web apps, AI agents and business automations.
+> HMA Solutions is an AI creative studio founded by Hafiz Muhammad Aqeel. It designs custom websites, makes AI video ads and builds AI web apps and workflow automations for founders, startups, ecommerce brands and small businesses. It is based in Pakistan and works with clients worldwide, with a focus on the United States, the United Kingdom, the UAE and Saudi Arabia.
 
 ## Services
 
-- [AI website design and development](https://www.hma.solutions/ai-website-design): custom, fast websites built with Next.js, React and AI workflows. Standard websites start from $500 and are live in about 1 week; advanced websites cost more.
-- [AI web app development](https://www.hma.solutions/ai-web-apps): full-stack web applications with generative AI features. Custom web apps generally take 3 to 6 weeks.
-- [AI video ads and product commercials](https://www.hma.solutions/ai-video-ads): AI-generated product commercials, UGC-style ads and CGI product visuals, delivered as a 4K master with 9:16 and 16:9 social versions.
-- [AI automation and AI agents](https://www.hma.solutions/ai-automation): custom AI agents, workflow automations and AI content pipelines.
+- [Custom website design and development](https://www.hma.solutions/ai-website-design): a custom website design firm for founders and small businesses. Custom, mobile-friendly websites designed in Figma and built with Next.js, React and TypeScript, with AI-assisted workflows. Standard websites start from $500 and are live in about 1 week; advanced websites cost more and generally take 3 to 6 weeks.
+- [AI video ads and AI commercials](https://www.hma.solutions/ai-video-ads): an AI ads agency for ecommerce and product brands. AI commercials, AI UGC-style ads, AI product videos and CGI product visuals, delivered as a 4K master with 9:16 and 16:9 versions for Meta, TikTok and YouTube. No film shoot is needed. Priced per project; multi-ad campaigns generally take 3 to 6 weeks.
+- [AI automation and custom AI agents](https://www.hma.solutions/ai-automation): an AI automation agency that builds custom AI agents and AI workflow automations connecting tools like Google Sheets, Gmail, WhatsApp, CRMs and online stores. Priced per project after the workflow is mapped.
+- [AI web app development](https://www.hma.solutions/ai-web-apps): custom AI web applications, such as client portals and internal tools, built with Next.js, React, Node.js and Python, with AI features from models like Claude or ChatGPT. Priced per project; custom web apps generally take 3 to 6 weeks.
 - Digital branding and creative direction.
 
 ## How projects work
 
-- Standard websites start from $500. Web apps, AI ad campaigns and automations are priced per project, with a clear quote and milestones.
+- Standard websites start from $500. Web apps, AI ad campaigns and automations are priced per project, with a clear quote and milestones before work starts.
 - Clients own all custom code, designs and final video files after final payment.
 - Clients work directly with the founder, through WhatsApp, email, a short brief form on the site, Figma reviews and video walk-throughs. Replies within 24 hours.
 
 ## Work
 
-- [WaqasGFX](https://waqasgfx.com/): custom portfolio website for a thumbnail designer and video editor.
+- [WaqasGFX](https://waqasgfx.com/): custom portfolio website for a thumbnail designer and video editor, built with Next.js and Framer Motion.
+- Sneaker Campaign and Perfume Film: concept AI commercials shown on the home page.
 
 ## Contact
 
